@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mayank ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ffe0e6, #ffb6c1);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 22px;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Teddy Animation */
+.teddy {
+    font-size: 140px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+/* Pop Text */
+.pop {
+    animation: popText 1s ease;
+}
+
+@keyframes popText {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.container {
+    padding: 50px;
+}
+
+h1 {
+    color: #ff2e63;
+    font-size: 42px;
+}
+
+h2 {
+    color: #333;
+    font-weight: normal;
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ff2e63;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4f81;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Gallery */
+.gallery img {
+    width: 250px;
+    margin: 12px;
+    border-radius: 16px;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    font-size: 24px;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Hearts Script -->
+<script>
+for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="container pop" id="startPage">
+    <div class="teddy">🧸💖</div>
+    <h1>Hey cutu 💕</h1>
+    <h2>Is it your birthday today?</h2>
+
+    <button onclick="yes()">Yes ❤️</button>
+    <button onclick="no()">No 😅</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden pop" id="birthdayPage">
+    <div class="teddy">🧸🎉</div>
+
+    <h1>Happy 25th Birthday 🎂</h1>
+    <h2>I am forever grateful to you ❤️</h2>
+
+    <button onclick="surprise()">Click For Your Surprise 🎁</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container hidden pop" id="surprisePage">
+    <h1>Our Beautiful Memories 💕</h1>
+
+    <div class="gallery">
+        <img src="photo1.jpeg">
+        <img src="photo2.jpeg">
+        <img src="photo3.jpeg">
+        <img src="photo4.jpeg">
+    </div>
+
+    <h2>Forever Yours ❤️</h2>
+</div>
+
+<script>
+let musicStarted=false;
+
+function yes(){
+    document.getElementById("startPage").classList.add("hidden");
+    document.getElementById("birthdayPage").classList.remove("hidden");
+
+    if(!musicStarted){
+        document.getElementById("music").play();
+        musicStarted=true;
+    }
+}
+
+function no(){
+    alert("Hehe 😄 But you are special every day 💕");
+}
+
+function surprise(){
+    document.getElementById("birthdayPage").classList.add("hidden");
+    document.getElementById("surprisePage").classList.remove("hidden");
+
+    startFireworks();
+}
+
+/* Fireworks Effect */
+function startFireworks(){
+    setInterval(()=>{
+        let fw=document.createElement("div");
+        fw.className="firework";
+        fw.innerHTML="✨";
+        fw.style.left=Math.random()*100+"vw";
+        fw.style.top=Math.random()*100+"vh";
+        document.body.appendChild(fw);
+
+        setTimeout(()=>fw.remove(),1000);
+    },300);
+}
+</script>
+
+</body>
+</html>
